@@ -12,7 +12,7 @@ import { getHistory, saveHistory, clearHistory } from '@/lib/history.js';
 // URL: https://tu-proyecto.vercel.app/api/chat
 // Método: POST
 // Headers: Content-Type: application/json, x-webhook-secret: [WEBHOOK_SECRET]
-// Body: { "user_id": "{{user id}}", "message": "{{last input text}}" }
+// Body: { "user_id": "{{user id}}", "message": "{{last input text}}", "user_name": "{{first name}} {{last name}}", "user_phone": "{{phone}}" }
 // Response mapping: $.content.messages[0].text → campo custom "bot_response"
 
 export async function POST(request) {
@@ -23,7 +23,7 @@ export async function POST(request) {
     }
 
     const body = await request.json();
-    const { user_id, message } = body;
+    const { user_id, message, user_name, user_phone } = body;
 
     if (!user_id || !message) {
       return Response.json(
@@ -33,7 +33,8 @@ export async function POST(request) {
     }
 
     const history = await getHistory(user_id);
-    const { text, history: updatedHistory } = await runAgent(message, history);
+    const userContext = { user_name, user_phone };
+    const { text, history: updatedHistory } = await runAgent(message, history, userContext);
     await saveHistory(user_id, updatedHistory);
 
     return Response.json({

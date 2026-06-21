@@ -97,7 +97,9 @@ Headers:
 Body:
 {
   "user_id": "{{user id}}",
-  "message": "{{last input text}}"
+  "message": "{{last input text}}",
+  "user_name": "{{first name}} {{last name}}",
+  "user_phone": "{{phone}}"
 }
 ```
 
